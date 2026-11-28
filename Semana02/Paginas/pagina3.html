@@ -1,0 +1,35 @@
+<html>
+<head>
+</head>
+<body>
+Página 3
+
+<form action="/servidor.php" method="post">
+Codigo:<br/>
+<input type="hidden" name="codigo"/>
+<br/>
+Nombre:
+<br/>
+<input type="text" name="nombre" value="Jeiner" readonly/>
+<br/>
+<textarea rows="10" cols="50" name="descripcion">
+Esto es una descripción
+</textarea>
+<br/>
+<select name="tipo_documento">
+	<option value="DNI">DNI</option>
+	<option value="Pasaporte">Pasaporte</option>
+	<option value="RUC" selected>RUC</option>
+</select>
+<br/>
+Contraseña:
+<input type="password" name="password" value="123"/>
+
+<button type="submmit">Enviar</button>
+<button type="reset">Reset</button>
+
+
+</form>
+
+</body>
+</html>
