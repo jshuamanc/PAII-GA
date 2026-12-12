@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>API Offline</title>
+    <style>
+        .estado-indicador {
+            display: inline-block;
+            width: 0.75rem;
+            height: 0.75rem;
+            margin-right: 0.4rem;
+            border-radius: 50%;
+            background-color: #777;
+        }
+
+        .estado-indicador.online {
+            background-color: #188038;
+        }
+
+        .estado-indicador.offline {
+            background-color: #d93025;
+        }
+    </style>
+</head>
+<body>  
+    <h1>API Offline</h1>
+    <p>Estado Actual:
+        <span id="icono-estado" class="estado-indicador" aria-hidden="true"></span>
+        <strong id="estado">Comprobando...</strong>
+    </p>
+    <p id="estado-cache" role="status" aria-live="polite">Preparando caché sin conexión...</p>
+    
+    <script src="offline.js"></script>
+</body>
+</html>
