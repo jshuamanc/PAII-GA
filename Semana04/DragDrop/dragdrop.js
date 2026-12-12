@@ -16,6 +16,6 @@ destino.addEventListener("drop", (evento) => {
     const elementoArrastrado = document.getElementById(idElemento);
 
     if (elementoArrastrado) {
-        destino.appendChild(elementoArrastrado);
+        destino.appendChild(elementoArrastrado); 
     }
 });
