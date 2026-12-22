@@ -1,0 +1,96 @@
+﻿@page
+@model PruebasRazor.Pages.PruebasModel
+@{
+}
+<p>@DateTime.Now</p>
+<p>@DateTime.IsLeapYear(2026)</p>
+@*Calculo de de diferencia de fechas*@
+<p>La fecha de la semana pasado fue: @(DateTime.Now - TimeSpan.FromDays(7))</p>
+@{
+    var mensaje = "Hola alumnos de Sistemas UNC";
+
+    string convertirMayusculas(string cadena)
+    {
+        return cadena.ToUpper();
+    }
+}
+<p>@mensaje</p>
+<p>@convertirMayusculas(mensaje)</p>
+@{
+    var numero = 15;
+}
+@if(numero % 2 == 0)
+{
+    <p>El número @numero es par</p>
+}
+else
+{
+    <p>El número @numero es impar</p>
+}
+
+@{
+    var dia = 1;
+}
+@switch (dia)
+{
+    case 1:
+        <p>Día Lunes</p>
+        break;
+    case 2:
+        <p>Día Martes</p>
+        break;
+    case 3:
+        break;
+    case 4:
+        break;
+    case 5:
+        break;
+    case 6:
+        break;
+    case 7:
+        break;
+    default:
+        <p>Día de la semana no válido</p>
+        break;
+}
+
+@{
+    var listaCursos = new List<string>() { "Programación Aplicada I",
+    "Programación Aplicada II", "Programación Aplicada III", "Bases de Datos II" };
+    int i;
+}
+<h3>Lista de cursos con For</h3>
+@for (i = 0; i < listaCursos.Count; i++)
+{
+    <p>Curso @(i+1): @listaCursos[i]</p>
+}
+@{
+    i = 0;
+}
+<h3>Lista de cursos con Foreach</h3>
+@foreach(var curso in listaCursos)
+{
+    <p>Curso @(i + 1): @curso</p>
+    i++;
+}
+<h3>Lista de cursos con while</h3>
+@{
+    i = 0;
+}
+@while (i < listaCursos.Count)
+{
+    <p>Curso @(i + 1): @listaCursos[i]</p>
+    i++;
+}
+@try
+{
+    throw new Exception("Error de código");
+}
+catch (Exception ex)
+{
+    <p>La excepción es: @ex.Message</p>
+}
+finally
+{
+    <p>Codigo try finalizado</p>
+}
