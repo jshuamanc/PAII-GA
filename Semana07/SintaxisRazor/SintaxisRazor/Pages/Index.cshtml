@@ -8,3 +8,10 @@
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>
+
+@if (!string.IsNullOrEmpty(Model.NombreUsario))
+{
+    <div class="alert alert-success">
+        ¡Resgistro Exitoso! Bienvenido, <strong>@Model.NombreUsario</strong>
+    </div>
+}

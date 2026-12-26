@@ -9,6 +9,9 @@ namespace SintaxisRazor.Pages
         public PersonaModel Persona { get; set; } = new();
 
         public string MensajeEstado { get; set; } = string.Empty;
+
+        [TempData]
+        public string NombreUsario { get; set; } = string.Empty;
         public void OnGet()
         {
             MensajeEstado = "Cargado con OnGet()";
@@ -25,6 +28,7 @@ namespace SintaxisRazor.Pages
                 return Page();
             }
             MensajeEstado = $"Cargado con OnPostAsync() para: {Persona.Nombres}";
+            NombreUsario = $"{Persona.Nombres} {Persona.Apellidos}";
 
             return RedirectToPage("Index");
         }

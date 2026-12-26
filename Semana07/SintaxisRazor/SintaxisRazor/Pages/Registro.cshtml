@@ -22,7 +22,11 @@
         <span asp-validation-for="Persona.Contrasenia" class="text-danger"></span>
     </div>
 
-    <div class="alert alert-danger">@ViewBag.Error</div
+    @if (!string.IsNullOrEmpty(ViewBag.Error))
+        {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+        
 
     <button type="submit" class="btn btn-primary">Enviar Registro</button>
 
