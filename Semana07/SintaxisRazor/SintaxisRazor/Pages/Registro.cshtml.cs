@@ -16,10 +16,29 @@ namespace SintaxisRazor.Pages
             ViewData["Cadena"] = "Hola Alumnos UNC desde ViewData";
         }
 
-        public async Task OnPostAsync()
+        public async Task<IActionResult> OnPostAsync()
         {
-            await Task.Delay(5000);
+            await Task.Delay(500);
+            if (!ModelState.IsValid)
+            {
+                ViewData["Error"] = "Por favor completar todos los campos requeridos";
+                return Page();
+            }
             MensajeEstado = $"Cargado con OnPostAsync() para: {Persona.Nombres}";
+
+            return RedirectToPage("Index");
+        }
+
+        public IActionResult OnGetDescargarArchivo()
+        {
+            var contenido = "Alumnos de programación Aplicada II - Grupo A perido académico 2026-II";
+            var bytes = System.Text.Encoding.UTF8.GetBytes(contenido);
+            return File(bytes, "test/plain", "alumnos.txt");
+        }
+
+        public IActionResult OnGetSimularError()
+        {
+            return NotFound();
         }
     }
 }
