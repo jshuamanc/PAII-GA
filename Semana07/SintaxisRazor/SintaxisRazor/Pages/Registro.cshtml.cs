@@ -12,6 +12,8 @@ namespace SintaxisRazor.Pages
         public void OnGet()
         {
             MensajeEstado = "Cargado con OnGet()";
+            ViewData["Numero"] = 42;
+            ViewData["Cadena"] = "Hola Alumnos UNC desde ViewData";
         }
 
         public async Task OnPostAsync()

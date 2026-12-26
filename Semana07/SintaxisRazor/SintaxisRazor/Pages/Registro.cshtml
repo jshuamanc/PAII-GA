@@ -1,6 +1,7 @@
 ﻿@page
 @model SintaxisRazor.Pages.RegistroModel
 @{
+    ViewData["Title"] = "Registro de Personas";
 }
 <h2>Registro de Usuario</h2>
 <form method="post">
@@ -22,3 +23,5 @@
 </form>
 
 <div class="alert alert-info">@Model.MensajeEstado</div>
+<h4>@ViewData["Cadena"]</h4>
+<p>Dato Numérico enviado por ViewData: @ViewData["Numero"]</p>
