@@ -6,6 +6,7 @@ namespace TagHelpers.Pages
 {
     public class TagHelperModel : PageModel
     {
+        [Display(Name = "Correo Electrónico")]
         [DataType(DataType.EmailAddress)]
         [Required(ErrorMessage ="El correo es obligatorio")]
         public string CorreoElectronico { get; set; } = string.Empty;
