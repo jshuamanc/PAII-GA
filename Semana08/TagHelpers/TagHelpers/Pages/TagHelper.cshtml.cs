@@ -28,6 +28,12 @@ namespace TagHelpers.Pages
         [BindProperty]
         public EstadoDocumento estado { get; set; }
 
+        [BindProperty]
+        [MinLength(5)]
+        [MaxLength(200)]
+        [Display(Name = "Observaciones")]
+        public string observaciones { get; set; } = string.Empty;
+
         public void OnGet()
         {
             personas = new List<Persona>
