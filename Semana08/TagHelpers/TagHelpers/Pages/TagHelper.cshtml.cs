@@ -29,8 +29,9 @@ namespace TagHelpers.Pages
         public EstadoDocumento estado { get; set; }
 
         [BindProperty]
-        [MinLength(5)]
-        [MaxLength(200)]
+        [MinLength(5, ErrorMessage ="Mínimo 5 caracteres")]
+        [MaxLength(20, ErrorMessage ="Máximo 20 caracteres")]
+        [Required(ErrorMessage = "La observación es obligatorio")]
         [Display(Name = "Observaciones")]
         public string observaciones { get; set; } = string.Empty;
 

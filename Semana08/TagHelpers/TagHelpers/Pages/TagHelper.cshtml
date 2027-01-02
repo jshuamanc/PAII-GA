@@ -44,6 +44,7 @@
     <div class="form-group mb-3">
         <label asp-for="observaciones"></label>
         <textarea asp-for="observaciones" class="form-control"></textarea>
+        <span asp-validation-for="observaciones" class="text-danger"></span>
     </div>
 
     <button type="submit" class="btn btn-primary">Enviar</button>
