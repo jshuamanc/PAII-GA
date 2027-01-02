@@ -21,13 +21,25 @@
     </div>
 
     <div class="form-group mb-3">
-        <label class="form-label">Seeleciona un Número: </label>
+        <label class="form-label">Seleciona un Número: </label>
         <select asp-for="numeroSeleccionado" asp-items="Model.numeros" class="form-select">
             <option value="">-Selecciona un Número-</option>
         </select>
     </div>
 
+    <div class="form-group mb-3">
+        <label class="form-label">Seleciona una Persona: </label>
+        <select asp-for="personaSeleccionada" asp-items="@(new SelectList(Model.personas,"Id","Nombre"))" class="form-select">
+            <option value="">-Seleccionar Persona-</option>   
+        </select>
+    </div>
 
+    <div class="form-group mb-3">
+        <label class="form-label">Seleciona una Estado: </label>
+        <select asp-for="estado" asp-items="@Html.GetEnumSelectList<EstadoDocumento>()" class="form-select">
+            <option value="">-Seleccionar Estado-</option>
+        </select>
+    </div>
 
     <button type="submit" class="btn btn-primary">Enviar</button>
 </form>
